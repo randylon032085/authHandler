@@ -108,5 +108,10 @@ public class SecurityConfig {
         return authConfig.getAuthenticationManager();
     }
 
+    public String test(){
+
+        return "hey";
+    }
+
     
 }
