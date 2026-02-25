@@ -11,7 +11,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class CreateUsersRequest {
 
-    @NotNull
     private int roleId;
 
     @NotBlank

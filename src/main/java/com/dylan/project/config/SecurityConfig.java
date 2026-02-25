@@ -54,10 +54,12 @@ public class SecurityConfig {
         )
         .authorizeHttpRequests(request -> request
             .requestMatchers("/api/auth/**", "/error").permitAll()
+
             .requestMatchers("/api/users/test1").hasRole("MANAGER")
             .requestMatchers("/api/users/test2").hasRole("EMPLOYEE")
             .requestMatchers("/api/users/test3").hasRole("CUSTOMER")
             .requestMatchers("/api/users/**").hasRole("ADMIN")
+
             .anyRequest()
             .authenticated()
         )
@@ -108,10 +110,6 @@ public class SecurityConfig {
         return authConfig.getAuthenticationManager();
     }
 
-    public String test(){
-
-        return "hey";
-    }
 
     
 }

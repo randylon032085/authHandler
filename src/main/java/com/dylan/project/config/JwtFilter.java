@@ -11,6 +11,7 @@ import org.springframework.security.web.authentication.WebAuthenticationDetails;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
+import com.dylan.project.exception.InvalidTokenException;
 import com.dylan.project.service.JwtService;
 import com.dylan.project.service.MyUserDetailsService;
 
@@ -44,6 +45,9 @@ public class JwtFilter extends OncePerRequestFilter {
                  }
 // ========================================================================================================
                 String authHeader = request.getHeader("Authorization");
+
+                System.out.println("JwtFilter AuthHeader " + authHeader);
+
                 String token = null;
                 String username = null;
 
@@ -51,14 +55,18 @@ public class JwtFilter extends OncePerRequestFilter {
 
                     token = authHeader.substring(7);
                     username = jwtService.extractUsername(token);
+                    System.out.println("Extracted Username : " + username);
                 }
+
+           
+                
 
                 if(username != null && SecurityContextHolder.getContext().getAuthentication() == null){
 
                     UserDetails ud = appContext.getBean(MyUserDetailsService.class).loadUserByUsername(username);
 
                     if(jwtService.validateToken(token, ud)){
-                        UsernamePasswordAuthenticationToken userPAT = new UsernamePasswordAuthenticationToken(ud, ud, ud.getAuthorities());
+                        UsernamePasswordAuthenticationToken userPAT = new UsernamePasswordAuthenticationToken(null, null, ud.getAuthorities());
 
                         userPAT.setDetails(new WebAuthenticationDetails(request));
                         SecurityContextHolder.getContext().setAuthentication(userPAT);
